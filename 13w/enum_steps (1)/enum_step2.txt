@@ -1,0 +1,60 @@
+/* (2) enum 속성으로 이름 찾기
+- enum 값에 속성을 추가할 수 있다
+- 이름 뒤에 ()로 속성값을 지정
+- 이름에 해당하는 상수 객체가 미리 생성된다. 
+- 각 객체는 final 필드로 속성을 필드로 이름에 결합된 속성값을 지정한다.
+- 속성이 없으면 생성자가 필요없음. (디폴트 생성자 사용)
+- 속성이 키가 될 수 있으면 속성으로 이름을 찾을 수 있다.
+*/
+
+import java.util.*;
+
+enum Day {
+  MONDAY(1), TUESDAY(2), WEDNESDAY(3), THURSDAY(4),
+  FRIDAY(5), SATURDAY(6), SUNDAY(0);
+
+  private final int num;
+
+  Day(int num) {
+      this.num = num;
+  }
+
+    // int -> enum 변환 메서드
+    static Day fromNum(int num) {
+        for (Day s : values()) {
+            if (s.num == num) {
+                return s;
+            }
+        }
+        throw new IllegalArgumentException("잘못된 상태 코드: " + num);
+    }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    new Main().run();
+  }
+  Day today;
+  void run() {
+    Scanner scan = new Scanner(System.in);
+    Outer:
+    while (true) {
+      int n = scan.nextInt();   // 1 3 1 2 
+      today = Day.fromNum(n);
+      switch (today) {
+      case MONDAY -> IO.println("월");
+      case WEDNESDAY -> IO.println("수");
+      default -> {IO.println("오류"); break Outer;}
+      }
+    }
+  }
+}
+/* 
+// 입력
+1 3 1 2
+// 실행 결과
+월
+수
+월
+오류
+*/

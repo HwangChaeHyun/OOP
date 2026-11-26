@@ -1,0 +1,65 @@
+/* (3) 다른 클래스에서 속성 접근하기
+- 요일 Enum 이름에 번호, 한글이름, 근무일여부 속성을 추가한다
+- private 속성을 get 메소드를 통해 접근한다.
+*/
+
+import java.util.*;
+
+enum Day {
+  MONDAY(1, "월", true), TUESDAY(2, "화", true), WEDNESDAY(3, "수", true), THURSDAY(4, "목", true),
+  FRIDAY(5, "금", true), SATURDAY(6, "토", false), SUNDAY(0, "일", false);
+
+  private final int num;
+  private final String kor;
+  private final boolean bWorkDay;
+  Day(int num, String kor, boolean isWorkDay) {
+      this.num = num;
+      this.kor = kor;
+      bWorkDay = isWorkDay;
+  }
+
+  // private 속성을 돌려주는 get 함수
+  String getKor() {
+    return kor;
+  }
+  boolean isWorkDay() {
+    return bWorkDay;
+  }
+  // 번호 -> enum 변환 메서드
+  static Day fromNum(int num) {
+      for (Day s : values()) {
+          if (s.num == num) {
+              return s;
+          }
+      }
+      throw new IllegalArgumentException("잘못된 상태 코드: " + num);
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    new Main().run();
+  }
+  Day today;
+  void run() {
+    Scanner scan = new Scanner(System.in);
+    Outer:
+    while (true) {
+      int n = scan.nextInt();   // 1 3 1 2 0 8
+      if (n < 0 || n > 6) break;
+      today = Day.fromNum(n);
+      IO.println("오늘은 %s요일입니다 (%s)"
+                .formatted(today.getKor(), today.isWorkDay() ? "출근일" : "주말"));
+    }
+  }
+}
+/*
+// 입력
+1 3 6 2 0 8
+// 실행 결과
+오늘은 월요일입니다 (출근일)
+오늘은 수요일입니다 (출근일)
+오늘은 토요일입니다 (주말)
+오늘은 화요일입니다 (출근일)
+오늘은 일요일입니다 (주말)
+*/

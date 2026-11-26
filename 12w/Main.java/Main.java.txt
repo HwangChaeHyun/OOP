@@ -1,0 +1,25 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      new Main().run();
+    }
+    void run() {
+      Collection<Integer> c = fillNumbers(10);
+      Set<Integer> randSet = new HashSet<>(c);
+      System.out.println("난수리스트: " + c);
+      System.out.println("HashSet - 중복제외집합: " + randSet);
+      randSet = new LinkedHashSet<>(c);
+      System.out.println("LinkedHashSet - 중복제외집합: " + randSet);
+      randSet = new TreeSet<>(c);
+      System.out.println("TreeSet - 중복제외집합: " + randSet);
+
+    }
+    Random rand = new Random();
+    Collection<Integer> fillNumbers(int n) {
+      Collection<Integer> c = new ArrayList<>();
+      for (int i = 0; i < n; i++)
+      c.add(rand.nextInt(20));
+      return c;
+    }
+}

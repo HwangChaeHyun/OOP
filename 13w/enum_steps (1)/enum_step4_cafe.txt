@@ -1,0 +1,74 @@
+/* (4) 다양한 방법으로 입력하기
+- Size 이름에 번호, 가격, 한글이름, 용량을 속성으로 추가한다
+- 이름과 번호, 한글이름으로 입력이 가능하게 한다.
+*/
+
+import java.util.*;
+
+enum Size {
+  SMALL(1, 2000, "소", 200),
+  MEDIUM(2, 2300, "중", 300),
+  LARGE(3, 3000, "대", 500);
+  Size(int n, int p, String h, int ml) {
+    num = n;
+    price = p;
+    hanName = h;
+    this.ml = ml;
+  }
+  final int num;
+  final int price;
+  final String hanName;
+  final int ml;
+
+  String getHan() {
+    return hanName;
+  }
+  int getPrice() {
+    return price;
+  }
+  int getMl() {
+    return ml;
+  }
+
+  static Size fromInput(String tok) {
+    for (Size s : values()) {
+      if (String.valueOf(s.num).equals(tok)  // 번호로 찾기
+          || s.name().equalsIgnoreCase(tok)  // 이름으로 찾기 "SMALL", "MEDIUM", "LARGE"
+          || s.hanName.equals(tok)) {	     // 한글 이름으로 찾기
+        return s;
+      }
+    }
+    throw new IllegalArgumentException("잘못된 사이즈값: " + tok);
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {
+    new Main().run();
+  }
+  Size sz;
+  void run() {
+    try (Scanner scan = new Scanner(System.in)) {
+      while (true) {
+        String token = scan.next(); // 예: 1 3   소 2   LARGE 1   end
+        if (token.equals("end")) {
+          break;
+        }
+        Size sz = Size.fromInput(token);
+        int count = scan.nextInt();
+        IO.println("%s(%dml) 사이즈 %d잔을 선택하셨습니다. 총 %d원입니다."
+            .formatted(sz.getHan(), sz.getMl(), count, sz.getPrice() * count));
+      }
+    }catch (IllegalArgumentException e) { 
+	IO.println(e.getMessage()); 
+    }
+  }
+}
+/* 
+// 입력
+1 3 소 2 LARGE 1 end
+// 출력 결과
+소(200ml) 사이즈 3잔을 선택하셨습니다. 총 6000원입니다.
+소(200ml) 사이즈 2잔을 선택하셨습니다. 총 4000원입니다.
+대(500ml) 사이즈 1잔을 선택하셨습니다. 총 3000원입니다.
+*/
