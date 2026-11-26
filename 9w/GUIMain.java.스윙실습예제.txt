@@ -1,0 +1,62 @@
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+public class GUIMain implements ActionListener {
+    static JFrame mainFrame = new JFrame("TableSelectionDemo");
+    static GUIMain main = null;
+    JPanel mainPanel = null;
+
+    private void createAndShowGUI() {
+        mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        mainFrame.setPreferredSize(new Dimension(500, 300));
+        mainPanel = new JPanel();
+        setupMainPanel();
+        mainFrame.getContentPane().add(mainPanel);
+        mainFrame.pack();
+        mainFrame.setVisible(true);
+    }
+
+    public void startGUI() {
+        javax.swing.SwingUtilities.invokeLater(this::createAndShowGUI);
+    }
+
+    JButton redButton, blueButton;
+
+    JPanel setupMainPanel() {
+        mainPanel = new JPanel(new GridLayout(1, 2));
+        redButton = new JButton("Red");
+        redButton.setSize(new Dimension(300, 200));
+        blueButton = new JButton("Blue");
+        redButton.setSize(new Dimension(300, 200));
+        redButton.setOpaque(true);
+        blueButton.setOpaque(true);
+        redButton.addActionListener(this);
+        blueButton.addActionListener(this);
+        mainPanel.add(redButton);
+        mainPanel.add(blueButton);
+        return mainPanel;
+    } // 버튼은 생성, 설정세팅, addActionListener, add 순서로 처리
+      // 여러 개 컴포넌트를 동일하게 처리할 때는 배열 사용 권장
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getActionCommand().equals("Red")) {
+            redButton.setBackground(Color.RED);
+            redButton.setForeground(Color.WHITE);
+        } else {
+            blueButton.setBackground(Color.BLUE);
+            blueButton.setForeground(Color.WHITE);
+        }
+    }
+
+    public static void main(String args[]) {
+        main = new GUIMain();
+        main.startGUI();
+    }
+}

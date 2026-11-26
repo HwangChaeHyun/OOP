@@ -1,0 +1,43 @@
+store 패키지의 Store 클래스를 실행하면 콘솔 기반 프로그램 실행
+table_demo 클래스의 GUIMain 클래스를 실행하면 GUI 기반 프로그램 실행
+
+프로젝트 홈 디렉토리에 입력파일 세개 있어야 함 (items.txt, order.txt, users.txt)
+
+GUI 프로그램 main
+    static Store store = Store.getInstance();
+    public static void main(String args[]) {
+    	store.run();  // 엔진부 파일 입력 및 자료구조 생성
+    	startGUI();   // GUI 부분 스레드 실행
+    }
+    public static void startGUI() {
+        // 이벤트 처리 스레드를 만들고 
+        // 거기서 GUI를 생성하고 보여준다.
+        javax.swing.SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                GUIMain.getInstance().createAndShowGUI();
+            }
+        });
+    }
+	static JFrame mainFrame = new JFrame("TableSelectionDemo");
+    private void createAndShowGUI() {
+        mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // 탭을 생성하고 두개 패널을 추가한다. (아이템과 주문)
+        JTabbedPane jtab = new JTabbedPane();
+        
+        setupItemPane();  // 아이템 패널을 구성
+        setupOrderPane(); // 주문 패널을 구성
+        // 아이템 리스트 탭과 주문 탭 두 개의 패널을 가지는 탭 패널
+        jtab.add("아이템", itemPane);
+        jtab.add("주문", orderPane);
+        mainFrame.getContentPane().add(jtab);
+        //Display the window.
+        mainFrame.pack();
+        mainFrame.setVisible(true);
+    }
+GUI와 엔진의 연결
+facade 패키지
+       UIData 인터페이스 : 객체 데이터와 UI의 테이블을 위한 스트링 배열간 상호 변환 set/get
+	public class Item implements Manageable, UIData { 와 같이 요소 클래스가 구현
+    DataEngineInterface : Manager의 기능을 UI와 연결시켜주는 메소드를 모은 인터페이스
+    DataEngineImple: 인터페이스의 공통되는 구현 메소드를 모아놓은 추상 클래스
+            public class ItemMgr extends DataEngineImpl<Item> { 와 같이 매니저 클래스에 상속
